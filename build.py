@@ -11,6 +11,7 @@ import datetime
 import html
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -126,7 +127,7 @@ estimates how likely the result is to be an artefact.</p>
 <p class="small">Ours, so judge it as you would any listing: it is free, it is not affiliated with any tool below, and it does not tell you a strategy works.</p></aside>"""
 
 
-def build(data, out, site_url=SITE_URL):
+def build(data, out, site_url=SITE_URL, base="", noindex=False):
     cats = {c["id"]: c for c in data["categories"]}
     by = {c: sorted([t for t in data["tools"] if t["category"] == c], key=lambda t: t["rank"]) for c in cats}
     n_free = sum(1 for t in data["tools"] if t["free"] in FREE_SET)
@@ -137,6 +138,10 @@ def build(data, out, site_url=SITE_URL):
 
     def write(path, content):
         full = os.path.join(out, path.lstrip("/"))
+        if base and full.endswith(".html"):   # preview under a sub-path (GitHub Pages): prefix root-relative links
+            content = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{base}/', content)
+        if noindex and full.endswith(".html"):
+            content = content.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
         os.makedirs(os.path.dirname(full) or out, exist_ok=True)
         open(full, "w", encoding="utf-8", newline="\n").write(content)
 
@@ -256,8 +261,10 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(HERE, "dist"))
     ap.add_argument("--site-url", default=SITE_URL)
     ap.add_argument("--data")
+    ap.add_argument("--base", default="", help="sub-path for a preview host, e.g. /at0-tools-directory")
+    ap.add_argument("--noindex", action="store_true", help="add robots noindex (preview builds)")
     a = ap.parse_args(argv)
-    pages = build(load(a.data), a.out, a.site_url.rstrip("/"))
+    pages = build(load(a.data), a.out, a.site_url.rstrip("/"), a.base.rstrip("/"), a.noindex)
     print(f"built {len(pages)} pages + 404/robots/sitemap/llms/_headers -> {a.out}")
     return 0
 

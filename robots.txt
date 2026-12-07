@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://melabel006.github.io/at0-tools-directory/sitemap.xml

@@ -1,0 +1,68 @@
+# Algo-trading tools, ranked by use case
+
+> 43 tools for backtesting, market data, brokers and APIs, bots, journals and AI research, ranked with honest pros and cons; free tiers marked; checked 2026-12-07. No affiliate links: every link on this site goes straight to the tool's own page, and no tool paid to be listed. If that ever changes, the listing will say so and the ranking will not change. Two disclosures: we run our research desk on Hermes Agent, and OKX candles are the data behind several of our videos; both are listed with that note. Education only, not financial advice. Trading and automated trading can lose money.
+
+Site: https://melabel006.github.io/at0-tools-directory/
+Method: https://melabel006.github.io/at0-tools-directory/methodology/
+Data (JSON): https://github.com/melabel006/at0-tools-directory/blob/main/data/tools.json
+
+## Backtesting
+
+- [QuantConnect LEAN](https://www.quantconnect.com/): Open-source algorithmic trading engine (Python, C#) with a hosted research and backtesting platform. (Free plan; Apache-2.0 (engine))
+- [vectorbt](https://github.com/polakowo/vectorbt): Fast vectorised backtesting and research engine for Python (NumPy, pandas). (Free, open source; Apache-2.0 with the Commons Clause (see LICENSE.md))
+- [NautilusTrader](https://nautilustrader.io/): Rust-native, event-driven trading engine with a Python API for backtesting and live trading. (Free, open source; LGPL-3.0)
+- [backtesting.py](https://kernc.github.io/backtesting.py/): Small Python library to backtest trading strategies with interactive charts. (Free, open source; AGPL-3.0)
+- [Zipline-Reloaded](https://github.com/stefan-jansen/zipline-reloaded): Maintained fork of Quantopian's Zipline: a Pythonic event-driven backtesting library. (Free, open source; Apache-2.0)
+- [bt](https://pmorissette.github.io/bt/): Flexible Python backtesting framework for portfolio and allocation strategies. (Free, open source; MIT)
+- [Backtrader](https://www.backtrader.com/): Python backtesting library for trading strategies. (Free, open source; GPL-3.0)
+- [QuantStats](https://github.com/ranaroussi/quantstats): Portfolio analytics in Python: performance metrics and tear sheets from a returns series. (Free, open source; Apache-2.0)
+- [TradingView](https://www.tradingview.com/): Charting platform with Pine Script indicators and a strategy tester. (Free plan; Proprietary (closed source))
+
+## Market data
+
+- [Binance public data (data.binance.vision)](https://data.binance.vision/): Bulk historical market data (klines, trades, more) from Binance, published as downloadable files. (Free plan; Binance terms apply)
+- [CCXT](https://github.com/ccxt/ccxt): One unified API for more than 100 crypto exchanges and prediction markets (many languages). (Free, open source; MIT)
+- [yfinance](https://github.com/ranaroussi/yfinance): Python library that downloads market data from Yahoo! Finance's API. (Free, open source; Apache-2.0)
+- [OpenBB](https://openbb.co/): Open data platform for analysts, quants and AI agents: one interface over many data providers. (Free, open source; Apache-2.0 (LICENSE file, checked 2026-12-07))
+- [FRED API (St. Louis Fed)](https://fred.stlouisfed.org/docs/api/fred/): Federal Reserve Bank of St. Louis economic data API: rates, inflation, employment and hundreds of thousands of macro series. (Free plan; Federal Reserve Bank of St. Louis terms)
+- [Alpha Vantage](https://www.alphavantage.co/): REST API for stock, forex and crypto prices, indicators and fundamentals. (Free plan; Proprietary service)
+- [Tiingo](https://www.tiingo.com/): Financial data API for equities, funds and crypto with an end-of-day focus. (Free plan; Proprietary service)
+- [Massive (formerly Polygon.io)](https://massive.com/): Market-data API for US stocks, options, forex and crypto. (Free access not confirmed; Proprietary service)
+- [CoinGecko API](https://www.coingecko.com/en/api): Crypto prices, market caps and on-chain data API. (Free access not confirmed; Proprietary service)
+
+## Brokers and exchange APIs
+
+- [Alpaca](https://alpaca.markets/): API-first broker for stocks, ETFs, options and crypto, with paper trading. (Free paper or demo account; Proprietary service; SDK Apache-2.0 (alpaca-py))
+- [Interactive Brokers API](https://www.interactivebrokers.com/campus/ibkr-api-page/ibkr-api-home/): Programmatic access (TWS API, Client Portal) to Interactive Brokers accounts and markets. (Free paper or demo account; Proprietary service)
+- [ib_async](https://github.com/ib-api-reloaded/ib_async): Python sync/async framework for the Interactive Brokers API (replaces ib_insync). (Free, open source; BSD-2-Clause)
+- [OANDA v20 API](https://developer.oanda.com/rest-live-v20/introduction/): REST API for OANDA's fxTrade platform: forex and CFD pricing, orders and positions. (Free paper or demo account; Proprietary service)
+- [Binance API](https://developers.binance.com/docs/binance-spot-api-docs/README): Official REST and WebSocket APIs for Binance spot and derivatives, with a testnet and a demo mode. (Free paper or demo account; Proprietary service)
+- [Kraken API](https://docs.kraken.com/api/): Kraken's REST and WebSocket APIs, plus an official command-line tool with paper trading. (Free paper or demo account; Proprietary service)
+- [OKX API v5](https://www.okx.com/docs-v5/en/): OKX's REST and WebSocket APIs for spot, margin, futures, swaps and options. (Free paper or demo account; Proprietary service)
+
+## Trading bots and frameworks
+
+- [Freqtrade](https://www.freqtrade.io/): Free, open-source crypto trading bot with backtesting, hyperparameter optimisation and dry-run. (Free, open source; GPL-3.0)
+- [Hummingbot](https://hummingbot.org/): Open-source software to create and deploy high-frequency crypto trading bots. (Free, open source; Apache-2.0)
+- [OctoBot](https://www.octobot.cloud/): Free open-source crypto trading bot for grid, DCA and TradingView strategies on many exchanges. (Free, open source; GPL-3.0)
+- [Jesse](https://jesse.trade/): Advanced Python framework for researching, backtesting, optimising and live-trading your own strategies. (Free, open source; MIT)
+- [Lumibot](https://lumibot.lumiwealth.com/): Python trading framework to backtest, paper trade and live trade across stocks, options, futures, forex and crypto brokers. (Free, open source; GPL-3.0)
+- [Passivbot](https://github.com/enarjord/passivbot): Open-source bot for perpetual-futures markets on several exchanges, placing and cancelling limit orders on your behalf. (Free, open source; Unlicense)
+
+## Trade journals
+
+- [TradesViz](https://www.tradesviz.com/): Online trading journal and analytics with broker imports. (Free plan; Proprietary service)
+- [Tradervue](https://www.tradervue.com/): Online trading journal with trade import and reports. (Free plan; Proprietary service)
+- [TradeNote](https://github.com/Eleven-Trading/TradeNote): Open-source trading journal to store, discover and recollect your trades. (Free, open source; GPL-3.0)
+- [TraderSync](https://tradersync.com/): Trading journal with trade syncing and analytics. (Paid; Proprietary service)
+- [Edgewonk](https://edgewonk.com/): Trading journal focused on analysing your own behaviour and statistics. (Paid; Proprietary service)
+
+## AI agents and research tools
+
+- [TradingAgents](https://github.com/TauricResearch/TradingAgents): Agentic finance research project from Tauric Research (paper: 'Towards Agentic Finance Research'). (Free, open source; Apache-2.0)
+- [Qlib](https://github.com/microsoft/qlib): Microsoft's AI-oriented quant investment platform for machine-learning research, from ideas to production. (Free, open source; MIT)
+- [FinRL](https://github.com/AI4Finance-Foundation/FinRL): Financial reinforcement-learning framework from the AI4Finance Foundation. (Free, open source; MIT)
+- [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT): Open-source financial large language models from the AI4Finance Foundation. (Free, open source; MIT)
+- [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund): A proof-of-concept 'AI hedge fund team' that explores AI-assisted trading decisions. (Free, open source; MIT)
+- [Alpaca MCP server](https://github.com/alpacahq/alpaca-mcp-server): Alpaca's official MCP server: lets an MCP-capable AI assistant read market data and place orders through Alpaca. (Free, open source; MIT)
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent): Open-source agent runtime from Nous Research with scheduling, skills and messaging. Not a trading tool by itself. (Free, open source; MIT)

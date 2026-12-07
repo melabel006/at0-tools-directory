@@ -123,7 +123,7 @@ def calc_card(placement):
 runs in your browser (nothing is sent anywhere): enter your Sharpe, how many variants you tried and how long the test was, and it
 estimates how likely the result is to be an artefact.</p>
 <p><a class="btn" href="{ESC(CALC.format(placement))}">Run the free Overfitting Score</a>
-<a class="btn ghost" href="https://github.com/melabel006/at0-backtests" rel="noopener">See 4 famous claims re-tested (code on GitHub)</a></p>
+<a class="btn ghost" href="https://github.com/melabel006/at0-backtests" rel="noopener">See famous claims re-tested in the open (code on GitHub)</a></p>
 <p class="small">Ours, so judge it as you would any listing: it is free, it is not affiliated with any tool below, and it does not tell you a strategy works.</p></aside>"""
 
 

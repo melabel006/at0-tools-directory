@@ -1,0 +1,1260 @@
+{
+ "schema": "at0-tools-directory/1",
+ "checked": "2026-12-07",
+ "categories": [
+  {
+   "id": "backtesting",
+   "name": "Backtesting",
+   "blurb": "Test a trading idea on history before risking money.",
+   "method": "Ranked for an independent trader who wants honest, repeatable backtests: a free way to run it end to end, active maintenance, clear licence, and how hard it is to fool yourself with it."
+  },
+  {
+   "id": "data",
+   "name": "Market data",
+   "blurb": "Where the prices, funding rates and macro series come from.",
+   "method": "Ranked on free access you can use today, how official the source is, and the limits that bite first (rate limits, history depth, terms of use)."
+  },
+  {
+   "id": "brokers-apis",
+   "name": "Brokers and exchange APIs",
+   "blurb": "The pipe between your code and a market: paper trading first, real money later.",
+   "method": "Ranked on a free paper or demo path, API documentation quality, and how restricted access is by country or account type. Availability depends on where you live: check before you sign up."
+  },
+  {
+   "id": "bots",
+   "name": "Trading bots and frameworks",
+   "blurb": "Open-source engines that run a strategy for you, in simulation or live.",
+   "method": "Ranked on activity, documentation, a built-in backtest and a dry-run mode, and how honest the project is about risk."
+  },
+  {
+   "id": "journals",
+   "name": "Trade journals",
+   "blurb": "Record every trade and look at your own behaviour in the numbers.",
+   "method": "Ranked on a free way to start, import support, and whether you own your data. A journal shows what you did; it does not validate a strategy."
+  },
+  {
+   "id": "ai-agents",
+   "name": "AI agents and research tools",
+   "blurb": "LLM and machine-learning projects for trading research.",
+   "method": "Ranked on being research-honest: open licence, active, clear about what it does and does not do. None of these is a proven source of profit."
+  }
+ ],
+ "tools": [
+  {
+   "id": "quantconnect-lean",
+   "category": "backtesting",
+   "name": "QuantConnect LEAN",
+   "url": "https://www.quantconnect.com/",
+   "what": "Open-source algorithmic trading engine (Python, C#) with a hosted research and backtesting platform.",
+   "free": "free-tier",
+   "free_note": "The engine is open source. QuantConnect's Free plan lists unlimited backtesting and a data library across equities, indexes, forex, crypto, futures and options (their pricing page, checked 2026-12-07); paid plans add compute and more.",
+   "license": "Apache-2.0 (engine)",
+   "pros": [
+    "One engine for research, backtest and live trading, so the code you test is the code you run.",
+    "Large built-in data library and community on the free plan."
+   ],
+   "cons": [
+    "Steeper learning curve than a notebook library; you work inside its framework.",
+    "Live trading and bigger compute are on paid plans: read the pricing before you depend on them."
+   ],
+   "best_for": "Traders who want a full research-to-live pipeline and are willing to learn one framework.",
+   "why_ranked": "First because it has a free end-to-end path, an active open-source engine and its own data. Not first because it is easy.",
+   "evidence": [
+    "https://www.quantconnect.com/pricing/",
+    "https://github.com/QuantConnect/Lean"
+   ],
+   "checked": "2026-12-07",
+   "repo": "QuantConnect/Lean",
+   "stars": 22924,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "Lean Algorithmic Trading Engine by QuantConnect (Python, C#)",
+   "rank": 1
+  },
+  {
+   "id": "vectorbt",
+   "category": "backtesting",
+   "name": "vectorbt",
+   "url": "https://github.com/polakowo/vectorbt",
+   "what": "Fast vectorised backtesting and research engine for Python (NumPy, pandas).",
+   "free": "oss",
+   "free_note": "Open source and free to use; there is also a paid PRO version from the same author.",
+   "license": "Apache-2.0 with the Commons Clause (see LICENSE.md)",
+   "pros": [
+    "Very fast parameter sweeps and portfolio-level analysis.",
+    "Active repository (last commit within weeks)."
+   ],
+   "cons": [
+    "Vectorised style makes path-dependent logic (stops, partial fills) harder to express.",
+    "The Commons Clause limits selling the software itself; read the licence if you build a product on it.",
+    "Fast sweeps make it easy to test thousands of variants: count every one when you judge the winner."
+   ],
+   "best_for": "Researchers who want to scan many ideas quickly and then validate the survivors.",
+   "why_ranked": "Ranked second for speed and activity; the sweep power is also the overfitting risk, so pair it with an out-of-sample test.",
+   "evidence": [
+    "https://github.com/polakowo/vectorbt",
+    "https://github.com/polakowo/vectorbt/blob/master/LICENSE.md"
+   ],
+   "checked": "2026-12-07",
+   "repo": "polakowo/vectorbt",
+   "stars": 10064,
+   "last_commit": "2026-11-28",
+   "archived": false,
+   "github_description": "The research engine that gives you an unfair advantage. Run thousands of trading ideas before others finish one.",
+   "rank": 2
+  },
+  {
+   "id": "nautilus-trader",
+   "category": "backtesting",
+   "name": "NautilusTrader",
+   "url": "https://nautilustrader.io/",
+   "what": "Rust-native, event-driven trading engine with a Python API for backtesting and live trading.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "LGPL-3.0",
+   "pros": [
+    "Event-driven design means the backtest and the live system share code.",
+    "Very active repository."
+   ],
+   "cons": [
+    "More engineering than research: expect a learning curve and a bigger setup.",
+    "LGPL terms apply if you modify and distribute the library."
+   ],
+   "best_for": "Developers who want production-grade, deterministic backtests and a path to live.",
+   "why_ranked": "Ranked third: strong, active and honest about being an engine, but not the quickest way to test a first idea.",
+   "evidence": [
+    "https://github.com/nautechsystems/nautilus_trader"
+   ],
+   "checked": "2026-12-07",
+   "repo": "nautechsystems/nautilus_trader",
+   "stars": 32101,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "Production-grade Rust-native trading engine with deterministic event-driven architecture",
+   "rank": 3
+  },
+  {
+   "id": "backtesting-py",
+   "category": "backtesting",
+   "name": "backtesting.py",
+   "url": "https://kernc.github.io/backtesting.py/",
+   "what": "Small Python library to backtest trading strategies with interactive charts.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "AGPL-3.0",
+   "pros": [
+    "Small API: a first backtest in a few lines.",
+    "Built-in optimiser and interactive HTML plot."
+   ],
+   "cons": [
+    "AGPL-3.0: obligations if you offer it as a network service or distribute a combined work.",
+    "Built around one instrument at a time; portfolio logic is manual."
+   ],
+   "best_for": "Beginners testing single-asset ideas.",
+   "why_ranked": "Ranked for the gentlest start; lower than the engines for anything beyond one asset.",
+   "evidence": [
+    "https://github.com/kernc/backtesting.py"
+   ],
+   "checked": "2026-12-07",
+   "repo": "kernc/backtesting.py",
+   "stars": 9367,
+   "last_commit": "2026-08-05",
+   "archived": false,
+   "github_description": "🔎 📈 🐍 💰  Backtest trading strategies in Python.",
+   "rank": 4
+  },
+  {
+   "id": "zipline-reloaded",
+   "category": "backtesting",
+   "name": "Zipline-Reloaded",
+   "url": "https://github.com/stefan-jansen/zipline-reloaded",
+   "what": "Maintained fork of Quantopian's Zipline: a Pythonic event-driven backtesting library.",
+   "free": "oss",
+   "free_note": "Open source and free to use; you supply data bundles.",
+   "license": "Apache-2.0",
+   "pros": [
+    "Mature pipeline API for cross-sectional equity research.",
+    "Maintained: the repository was updated this month."
+   ],
+   "cons": [
+    "Setup and data bundles take work.",
+    "Designed around equities; crypto and intraday are less natural."
+   ],
+   "best_for": "Equity researchers who want the Quantopian-style workflow.",
+   "why_ranked": "Ranked mid-table: well maintained but the setup cost is high for newcomers.",
+   "evidence": [
+    "https://github.com/stefan-jansen/zipline-reloaded"
+   ],
+   "checked": "2026-12-07",
+   "repo": "stefan-jansen/zipline-reloaded",
+   "stars": 2033,
+   "last_commit": "2026-12-02",
+   "archived": false,
+   "github_description": "Zipline, a Pythonic Algorithmic Trading Library",
+   "rank": 5
+  },
+  {
+   "id": "bt",
+   "category": "backtesting",
+   "name": "bt",
+   "url": "https://pmorissette.github.io/bt/",
+   "what": "Flexible Python backtesting framework for portfolio and allocation strategies.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "MIT",
+   "pros": [
+    "Clean way to compose allocation and rebalancing rules.",
+    "MIT licence and active repository."
+   ],
+   "cons": [
+    "Aimed at portfolio-level, lower-frequency strategies; not an intraday execution simulator."
+   ],
+   "best_for": "Testing rebalancing and asset-allocation ideas.",
+   "why_ranked": "Ranked for a clear niche and a permissive licence; not a fit for fill-level realism.",
+   "evidence": [
+    "https://github.com/pmorissette/bt"
+   ],
+   "checked": "2026-12-07",
+   "repo": "pmorissette/bt",
+   "stars": 3047,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "bt - flexible backtesting for Python",
+   "rank": 6
+  },
+  {
+   "id": "backtrader",
+   "category": "backtesting",
+   "name": "Backtrader",
+   "url": "https://www.backtrader.com/",
+   "what": "Python backtesting library for trading strategies.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "GPL-3.0",
+   "pros": [
+    "Huge amount of tutorials, forum answers and example code.",
+    "Readable, event-driven strategy classes."
+   ],
+   "cons": [
+    "The repository's last commit is 2024-08-19 (checked 2026-12-07): treat it as maintenance mode.",
+    "GPL-3.0 applies to software you distribute with it.",
+    "Slow on large parameter sweeps."
+   ],
+   "best_for": "Learning event-driven backtesting from the many existing examples.",
+   "why_ranked": "Ranked lower because it has stopped moving, even though it is still widely used and documented.",
+   "evidence": [
+    "https://github.com/mementum/backtrader"
+   ],
+   "checked": "2026-12-07",
+   "repo": "mementum/backtrader",
+   "stars": 23867,
+   "last_commit": "2024-08-19",
+   "archived": false,
+   "github_description": "Python Backtesting library for trading strategies",
+   "rank": 7
+  },
+  {
+   "id": "quantstats",
+   "category": "backtesting",
+   "name": "QuantStats",
+   "url": "https://github.com/ranaroussi/quantstats",
+   "what": "Portfolio analytics in Python: performance metrics and tear sheets from a returns series.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "Apache-2.0",
+   "pros": [
+    "Turns a returns series into a full report in one call.",
+    "Active repository."
+   ],
+   "cons": [
+    "It reports numbers; it does not tell you whether they are luck. A high Sharpe from a thousand tried variants is still an artefact.",
+    "Not a backtest engine."
+   ],
+   "best_for": "Reporting and comparing results from any engine.",
+   "why_ranked": "Ranked last in this category because it is a reporting layer, useful next to an engine, not instead of one.",
+   "evidence": [
+    "https://github.com/ranaroussi/quantstats"
+   ],
+   "checked": "2026-12-07",
+   "repo": "ranaroussi/quantstats",
+   "stars": 7963,
+   "last_commit": "2026-11-02",
+   "archived": false,
+   "github_description": "Portfolio analytics for quants, written in Python",
+   "rank": 8
+  },
+  {
+   "id": "tradingview",
+   "category": "backtesting",
+   "name": "TradingView",
+   "url": "https://www.tradingview.com/",
+   "what": "Charting platform with Pine Script indicators and a strategy tester.",
+   "free": "free-tier",
+   "free_note": "A free plan exists ('$0 forever', no credit card; their pricing page, checked 2026-12-07). Paid plans add more charts, indicators and alerts.",
+   "license": "Proprietary (closed source)",
+   "pros": [
+    "Fastest way to sketch and eyeball an idea on a chart.",
+    "Very large community of scripts."
+   ],
+   "cons": [
+    "Closed platform: you cannot inspect or export the engine's assumptions.",
+    "History and features depend on your plan; a quick strategy-tester result is not evidence of an edge."
+   ],
+   "best_for": "Prototyping ideas visually before writing real test code.",
+   "why_ranked": "Ranked last: excellent for exploration, weakest for a result you can audit.",
+   "evidence": [
+    "https://www.tradingview.com/pricing/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 9
+  },
+  {
+   "id": "binance-public-data",
+   "category": "data",
+   "name": "Binance public data (data.binance.vision)",
+   "url": "https://data.binance.vision/",
+   "what": "Bulk historical market data (klines, trades, more) from Binance, published as downloadable files.",
+   "free": "free-tier",
+   "free_note": "Free to download; no API key is needed for the files (Binance's public-data repository, checked 2026-12-07).",
+   "license": "Binance terms apply",
+   "pros": [
+    "Official, bulk and free: ideal for large crypto history.",
+    "Checksums are published so you can verify downloads."
+   ],
+   "cons": [
+    "Binance markets only.",
+    "Files, not an API: you build your own loader and keep it updated."
+   ],
+   "best_for": "Crypto researchers who need clean, deep history for Binance pairs.",
+   "why_ranked": "First for crypto history because it is official, free and bulk.",
+   "evidence": [
+    "https://github.com/binance/binance-public-data"
+   ],
+   "checked": "2026-12-07",
+   "rank": 1
+  },
+  {
+   "id": "ccxt",
+   "category": "data",
+   "name": "CCXT",
+   "url": "https://github.com/ccxt/ccxt",
+   "what": "One unified API for more than 100 crypto exchanges and prediction markets (many languages).",
+   "free": "oss",
+   "free_note": "Open source and free to use; exchange accounts are only needed for private endpoints.",
+   "license": "MIT",
+   "pros": [
+    "Same code talks to many exchanges for public market data.",
+    "Very active repository."
+   ],
+   "cons": [
+    "Every exchange has quirks, rate limits and history limits that the wrapper cannot remove.",
+    "If you use it for trading, your keys and your risk."
+   ],
+   "best_for": "Pulling public crypto data from several exchanges with one code path.",
+   "why_ranked": "Second: the standard tool for multi-exchange crypto data, ranked after the official bulk source.",
+   "evidence": [
+    "https://github.com/ccxt/ccxt"
+   ],
+   "checked": "2026-12-07",
+   "repo": "ccxt/ccxt",
+   "stars": 45110,
+   "last_commit": "2026-12-05",
+   "archived": false,
+   "github_description": "A unified trading API with more than 100 crypto exchanges and prediction markets in JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust",
+   "rank": 2
+  },
+  {
+   "id": "yfinance",
+   "category": "data",
+   "name": "yfinance",
+   "url": "https://github.com/ranaroussi/yfinance",
+   "what": "Python library that downloads market data from Yahoo! Finance's API.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "Apache-2.0",
+   "pros": [
+    "Zero-cost daily and intraday data for many listed instruments.",
+    "Very easy to start."
+   ],
+   "cons": [
+    "Unofficial: Yahoo can change or block it without notice. Check Yahoo's terms for your use.",
+    "Data quality is not guaranteed (adjustments, gaps)."
+   ],
+   "best_for": "Quick research and teaching on equities.",
+   "why_ranked": "Ranked for convenience; ranked below official sources for reliability.",
+   "evidence": [
+    "https://github.com/ranaroussi/yfinance"
+   ],
+   "checked": "2026-12-07",
+   "repo": "ranaroussi/yfinance",
+   "stars": 26110,
+   "last_commit": "2026-12-03",
+   "archived": false,
+   "github_description": "Download market data from Yahoo! Finance's API",
+   "rank": 3
+  },
+  {
+   "id": "openbb",
+   "category": "data",
+   "name": "OpenBB",
+   "url": "https://openbb.co/",
+   "what": "Open data platform for analysts, quants and AI agents: one interface over many data providers.",
+   "free": "oss",
+   "free_note": "The platform is open source and free to use. Some data providers behind it need their own keys or subscriptions.",
+   "license": "Apache-2.0 (LICENSE file, checked 2026-12-07)",
+   "pros": [
+    "Many sources behind one interface; works with Python and AI-agent tooling.",
+    "Very active and widely used."
+   ],
+   "cons": [
+    "Large surface area: more to learn than a single-source library.",
+    "Data quality and limits are those of each provider you plug in."
+   ],
+   "best_for": "Analysts who want one entry point to several providers.",
+   "why_ranked": "Third: broad and active, but it is a hub, so it inherits every provider's limits.",
+   "evidence": [
+    "https://github.com/OpenBB-finance/OpenBB"
+   ],
+   "checked": "2026-12-07",
+   "repo": "OpenBB-finance/OpenBB",
+   "stars": 76122,
+   "last_commit": "2026-11-29",
+   "archived": false,
+   "github_description": "Open Data Platform for analysts, quants and AI agents.",
+   "rank": 4
+  },
+  {
+   "id": "fred",
+   "category": "data",
+   "name": "FRED API (St. Louis Fed)",
+   "url": "https://fred.stlouisfed.org/docs/api/fred/",
+   "what": "Federal Reserve Bank of St. Louis economic data API: rates, inflation, employment and hundreds of thousands of macro series.",
+   "free": "free-tier",
+   "free_note": "The API requires a registered API key (see the FRED API-key page); the vendor page does not state a price. Check the current terms.",
+   "license": "Federal Reserve Bank of St. Louis terms",
+   "pros": [
+    "Authoritative macro data from a primary source.",
+    "Long histories for rates and inflation."
+   ],
+   "cons": [
+    "Macro series only, mostly low frequency.",
+    "Data can be revised: use the vintage (ALFRED) tools when you backtest on it."
+   ],
+   "best_for": "Macro and rates context for a strategy.",
+   "why_ranked": "Fourth: the best primary macro source, but it is not price data.",
+   "evidence": [
+    "https://fred.stlouisfed.org/docs/api/api_key.html"
+   ],
+   "checked": "2026-12-07",
+   "rank": 5
+  },
+  {
+   "id": "alpha-vantage",
+   "category": "data",
+   "name": "Alpha Vantage",
+   "url": "https://www.alphavantage.co/",
+   "what": "REST API for stock, forex and crypto prices, indicators and fundamentals.",
+   "free": "free-tier",
+   "free_note": "Most endpoints are free up to 25 API requests per day; premium plans start at US$49.99/month (their premium page, checked 2026-12-07). Real-time US market data needs a premium plan.",
+   "license": "Proprietary service",
+   "pros": [
+    "Simple API and many endpoints in one place.",
+    "Free key is instant."
+   ],
+   "cons": [
+    "25 requests a day is small: a free key barely covers a handful of symbols.",
+    "Real-time US data and higher limits are paid."
+   ],
+   "best_for": "Small projects and learning the shape of market-data APIs.",
+   "why_ranked": "Fifth: easy to start, quick to outgrow.",
+   "evidence": [
+    "https://www.alphavantage.co/premium/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 6
+  },
+  {
+   "id": "tiingo",
+   "category": "data",
+   "name": "Tiingo",
+   "url": "https://www.tiingo.com/",
+   "what": "Financial data API for equities, funds and crypto with an end-of-day focus.",
+   "free": "free-tier",
+   "free_note": "The pricing page lists a $0/month plan and a $30/month plan (checked 2026-12-07); the limits of each are on that page.",
+   "license": "Proprietary service",
+   "pros": [
+    "Clean end-of-day data with a free plan.",
+    "Documented REST and WebSocket APIs."
+   ],
+   "cons": [
+    "Free-plan limits apply: read them on the pricing page before you depend on it."
+   ],
+   "best_for": "End-of-day equity research on a budget.",
+   "why_ranked": "Sixth: a free plan exists, details are on the vendor page.",
+   "evidence": [
+    "https://www.tiingo.com/about/pricing"
+   ],
+   "checked": "2026-12-07",
+   "rank": 7
+  },
+  {
+   "id": "massive",
+   "category": "data",
+   "name": "Massive (formerly Polygon.io)",
+   "url": "https://massive.com/",
+   "what": "Market-data API for US stocks, options, forex and crypto.",
+   "free": "unconfirmed",
+   "free_note": "A free tier was not confirmed on the pricing page when we checked (2026-12-07). Check the vendor's plans before you plan around it.",
+   "license": "Proprietary service",
+   "pros": [
+    "Broad, real-time and historical coverage when you pay for it.",
+    "Documented REST and WebSocket APIs."
+   ],
+   "cons": [
+    "Free-tier limits are not confirmed here; real-time data is a paid product.",
+    "Name changed from Polygon.io: older tutorials use the old URLs."
+   ],
+   "best_for": "Traders who need deeper US data than free sources give.",
+   "why_ranked": "Seventh: strong coverage, but we could not confirm a usable free path.",
+   "evidence": [
+    "https://massive.com/pricing",
+    "https://massive.com/blog/polygon-is-now-massive"
+   ],
+   "checked": "2026-12-07",
+   "rank": 8
+  },
+  {
+   "id": "coingecko",
+   "category": "data",
+   "name": "CoinGecko API",
+   "url": "https://www.coingecko.com/en/api",
+   "what": "Crypto prices, market caps and on-chain data API.",
+   "free": "unconfirmed",
+   "free_note": "A free plan was not confirmed on the pricing page when we checked (2026-12-07); paid plans on that page start at US$35/month with 100k monthly call credits. Check the vendor's current free options.",
+   "license": "Proprietary service",
+   "pros": [
+    "Wide coin coverage in one API.",
+    "Common source for crypto market-cap data."
+   ],
+   "cons": [
+    "Free-access limits are not confirmed here.",
+    "Aggregated prices, not exchange-level tick data."
+   ],
+   "best_for": "Coin lists, market caps and daily prices.",
+   "why_ranked": "Eighth: useful aggregate data; limits unconfirmed.",
+   "evidence": [
+    "https://www.coingecko.com/en/api/pricing"
+   ],
+   "checked": "2026-12-07",
+   "rank": 9
+  },
+  {
+   "id": "alpaca",
+   "category": "brokers-apis",
+   "name": "Alpaca",
+   "url": "https://alpaca.markets/",
+   "what": "API-first broker for stocks, ETFs, options and crypto, with paper trading.",
+   "free": "free-account",
+   "free_note": "Paper trading is free. Alpaca advertises $0 commissions and free market data with higher rate limits at US$99/month (their algo-trading page, checked 2026-12-07). Live trading needs a brokerage account in a supported country.",
+   "license": "Proprietary service; SDK Apache-2.0 (alpaca-py)",
+   "pros": [
+    "Free paper trading on the same API as live.",
+    "Official Python SDK and an official MCP server."
+   ],
+   "cons": [
+    "Live access depends on your country and account type.",
+    "Free market data is limited: check the rate limits for your use."
+   ],
+   "best_for": "US-market traders who want an API-first broker and a free paper account.",
+   "why_ranked": "First: the clearest free paper-to-live path with a maintained SDK.",
+   "evidence": [
+    "https://alpaca.markets/algotrading",
+    "https://github.com/alpacahq/alpaca-py"
+   ],
+   "checked": "2026-12-07",
+   "repo": "alpacahq/alpaca-py",
+   "stars": 1625,
+   "last_commit": "2026-12-06",
+   "archived": false,
+   "github_description": "The Official Python SDK for Alpaca API",
+   "rank": 1
+  },
+  {
+   "id": "ibkr-api",
+   "category": "brokers-apis",
+   "name": "Interactive Brokers API",
+   "url": "https://www.interactivebrokers.com/campus/ibkr-api-page/ibkr-api-home/",
+   "what": "Programmatic access (TWS API, Client Portal) to Interactive Brokers accounts and markets.",
+   "free": "free-account",
+   "free_note": "API access comes with an IBKR account; the documentation is public. IBKR offers paper accounts. Check current account minimums and fees on their site.",
+   "license": "Proprietary service",
+   "pros": [
+    "Very wide market coverage across countries and asset classes.",
+    "Mature, widely used."
+   ],
+   "cons": [
+    "TWS or IB Gateway must be running; setup is clunkier than a modern REST API.",
+    "Account requirements and data subscriptions can cost money."
+   ],
+   "best_for": "Traders who need markets that API-first brokers do not cover.",
+   "why_ranked": "Second: unmatched coverage, with real setup friction.",
+   "evidence": [
+    "https://www.interactivebrokers.com/campus/ibkr-api-page/ibkr-api-home/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 2
+  },
+  {
+   "id": "ib-async",
+   "category": "brokers-apis",
+   "name": "ib_async",
+   "url": "https://github.com/ib-api-reloaded/ib_async",
+   "what": "Python sync/async framework for the Interactive Brokers API (replaces ib_insync).",
+   "free": "oss",
+   "free_note": "Open source and free to use; needs an IBKR account and a running TWS or IB Gateway.",
+   "license": "BSD-2-Clause",
+   "pros": [
+    "Far friendlier Python interface to the IB API.",
+    "Maintained: updated this month."
+   ],
+   "cons": [
+    "Community-maintained, not by IBKR.",
+    "Inherits all of IBKR's account and data requirements."
+   ],
+   "best_for": "Python users of Interactive Brokers.",
+   "why_ranked": "Third: the practical way to use IBKR from Python.",
+   "evidence": [
+    "https://github.com/ib-api-reloaded/ib_async"
+   ],
+   "checked": "2026-12-07",
+   "repo": "ib-api-reloaded/ib_async",
+   "stars": 1819,
+   "last_commit": "2026-12-05",
+   "archived": false,
+   "github_description": "Python sync/async framework for Interactive Brokers API (replaces ib_insync)",
+   "rank": 3
+  },
+  {
+   "id": "oanda-v20",
+   "category": "brokers-apis",
+   "name": "OANDA v20 API",
+   "url": "https://developer.oanda.com/rest-live-v20/introduction/",
+   "what": "REST API for OANDA's fxTrade platform: forex and CFD pricing, orders and positions.",
+   "free": "free-account",
+   "free_note": "A free demo account is offered for testing (OANDA's developer page, checked 2026-12-07). Availability of live products depends on your country.",
+   "license": "Proprietary service",
+   "pros": [
+    "Free demo account to test code against.",
+    "Clear REST documentation."
+   ],
+   "cons": [
+    "Leveraged FX and CFDs are high risk; many retail accounts lose money.",
+    "Product availability varies by country."
+   ],
+   "best_for": "Forex traders who want a demo-first API.",
+   "why_ranked": "Fourth: a good demo path in a high-risk market.",
+   "evidence": [
+    "https://developer.oanda.com/rest-live-v20/introduction/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 4
+  },
+  {
+   "id": "binance-api",
+   "category": "brokers-apis",
+   "name": "Binance API",
+   "url": "https://developers.binance.com/docs/binance-spot-api-docs/README",
+   "what": "Official REST and WebSocket APIs for Binance spot and derivatives, with a testnet and a demo mode.",
+   "free": "free-account",
+   "free_note": "The documentation is public and lists a Spot Testnet and a Demo Mode for practice (checked 2026-12-07). Live trading needs a Binance account.",
+   "license": "Proprietary service",
+   "pros": [
+    "Testnet and demo mode to practise with fake funds.",
+    "Deep liquidity and thorough documentation."
+   ],
+   "cons": [
+    "Availability and rules depend on your country.",
+    "Rate limits and API changes need handling in code."
+   ],
+   "best_for": "Crypto traders who want the largest venue's official API.",
+   "why_ranked": "Fifth: official and well documented; access depends on where you live.",
+   "evidence": [
+    "https://developers.binance.com/docs/binance-spot-api-docs/README"
+   ],
+   "checked": "2026-12-07",
+   "rank": 5
+  },
+  {
+   "id": "kraken-api",
+   "category": "brokers-apis",
+   "name": "Kraken API",
+   "url": "https://docs.kraken.com/api/",
+   "what": "Kraken's REST and WebSocket APIs, plus an official command-line tool with paper trading.",
+   "free": "free-account",
+   "free_note": "Public documentation; Kraken's docs mention a CLI with paper trading against live market data (checked 2026-12-07). Live trading needs a Kraken account.",
+   "license": "Proprietary service",
+   "pros": [
+    "Official CLI with paper trading.",
+    "Documented REST and WebSocket APIs."
+   ],
+   "cons": [
+    "Account verification and regional availability apply.",
+    "Rate-limit tiers affect high-frequency use."
+   ],
+   "best_for": "Crypto traders who want a paper-trading CLI from the exchange itself.",
+   "why_ranked": "Sixth: a good paper path, narrower than the larger venues.",
+   "evidence": [
+    "https://docs.kraken.com/api/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 6
+  },
+  {
+   "id": "okx-api",
+   "category": "brokers-apis",
+   "name": "OKX API v5",
+   "url": "https://www.okx.com/docs-v5/en/",
+   "what": "OKX's REST and WebSocket APIs for spot, margin, futures, swaps and options.",
+   "free": "free-account",
+   "free_note": "Public documentation; market-data endpoints are public and trading needs an OKX account. Availability depends on your country. Disclosure: OKX candles are the data behind several of our videos.",
+   "license": "Proprietary service",
+   "pros": [
+    "Wide product coverage in one API.",
+    "Public market-data endpoints for research."
+   ],
+   "cons": [
+    "Regional availability and account rules apply.",
+    "Many products are leveraged and high risk."
+   ],
+   "best_for": "Crypto derivatives researchers.",
+   "why_ranked": "Seventh: broad, and we use its public data, so treat our ranking with that disclosure in mind.",
+   "evidence": [
+    "https://www.okx.com/docs-v5/en/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 7
+  },
+  {
+   "id": "freqtrade",
+   "category": "bots",
+   "name": "Freqtrade",
+   "url": "https://www.freqtrade.io/",
+   "what": "Free, open-source crypto trading bot with backtesting, hyperparameter optimisation and dry-run.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "GPL-3.0",
+   "pros": [
+    "Strong documentation, a dry-run mode and a built-in backtester.",
+    "Very large, active community."
+   ],
+   "cons": [
+    "Hyperopt can overfit badly: validate on data it never saw.",
+    "GPL-3.0 applies if you distribute modified versions."
+   ],
+   "best_for": "Crypto traders who want a documented bot with a safe dry-run first.",
+   "why_ranked": "First: the most active, best-documented open-source bot with a dry-run path.",
+   "evidence": [
+    "https://github.com/freqtrade/freqtrade"
+   ],
+   "checked": "2026-12-07",
+   "repo": "freqtrade/freqtrade",
+   "stars": 57633,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "Free, open source crypto trading bot",
+   "rank": 1
+  },
+  {
+   "id": "hummingbot",
+   "category": "bots",
+   "name": "Hummingbot",
+   "url": "https://hummingbot.org/",
+   "what": "Open-source software to create and deploy high-frequency crypto trading bots.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "Apache-2.0",
+   "pros": [
+    "Connectors to many exchanges; market-making and arbitrage building blocks.",
+    "Active repository and community."
+   ],
+   "cons": [
+    "Market making holds inventory risk: losses can exceed fees earned.",
+    "Heavier to set up than a single-strategy bot."
+   ],
+   "best_for": "Developers interested in market making and arbitrage.",
+   "why_ranked": "Second: capable and active, aimed at a more advanced use.",
+   "evidence": [
+    "https://github.com/hummingbot/hummingbot"
+   ],
+   "checked": "2026-12-07",
+   "repo": "hummingbot/hummingbot",
+   "stars": 21535,
+   "last_commit": "2026-12-04",
+   "archived": false,
+   "github_description": "Open source software that helps you create and deploy high-frequency crypto trading bots",
+   "rank": 2
+  },
+  {
+   "id": "octobot",
+   "category": "bots",
+   "name": "OctoBot",
+   "url": "https://www.octobot.cloud/",
+   "what": "Free open-source crypto trading bot for grid, DCA and TradingView strategies on many exchanges.",
+   "free": "oss",
+   "free_note": "The open-source bot is free to use; the maker also sells a hosted cloud service.",
+   "license": "GPL-3.0",
+   "pros": [
+    "Simple interface, built-in backtesting and paper-trading simulation.",
+    "Active repository."
+   ],
+   "cons": [
+    "The maker's cloud service is a commercial product: know which features you are looking at.",
+    "Grid and DCA bots do not create an edge in themselves."
+   ],
+   "best_for": "Beginners who want a UI and paper trading first.",
+   "why_ranked": "Third: approachable, with simulation, but pay attention to the open-source vs cloud split.",
+   "evidence": [
+    "https://github.com/Drakkar-Software/OctoBot"
+   ],
+   "checked": "2026-12-07",
+   "repo": "Drakkar-Software/OctoBot",
+   "stars": 7029,
+   "last_commit": "2026-12-03",
+   "archived": false,
+   "github_description": "Free open source crypto trading bot to automate AI, Grid, DCA and TradingView strategies on Binance, Hyperliquid and 15+ exchanges, with a simple interface.",
+   "rank": 3
+  },
+  {
+   "id": "jesse",
+   "category": "bots",
+   "name": "Jesse",
+   "url": "https://jesse.trade/",
+   "what": "Advanced Python framework for researching, backtesting, optimising and live-trading your own strategies.",
+   "free": "oss",
+   "free_note": "The open-source framework is free to use. Check the project's site for which live-trading features are separate products.",
+   "license": "MIT",
+   "pros": [
+    "Clean strategy API for Python users; MIT licence.",
+    "Active repository."
+   ],
+   "cons": [
+    "Which features are free versus paid is not clear from the repository alone: check before committing.",
+    "Crypto-focused."
+   ],
+   "best_for": "Python developers who want a research-first crypto framework.",
+   "why_ranked": "Fourth: good design, with the free/paid split to verify.",
+   "evidence": [
+    "https://github.com/jesse-ai/jesse"
+   ],
+   "checked": "2026-12-07",
+   "repo": "jesse-ai/jesse",
+   "stars": 8884,
+   "last_commit": "2026-12-03",
+   "archived": false,
+   "github_description": "An advanced trading bot written in Python",
+   "rank": 4
+  },
+  {
+   "id": "lumibot",
+   "category": "bots",
+   "name": "Lumibot",
+   "url": "https://lumibot.lumiwealth.com/",
+   "what": "Python trading framework to backtest, paper trade and live trade across stocks, options, futures, forex and crypto brokers.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "GPL-3.0",
+   "pros": [
+    "One strategy class across several asset classes and brokers.",
+    "Very active repository."
+   ],
+   "cons": [
+    "GPL-3.0 applies if you distribute it.",
+    "Smaller community than the biggest crypto bots."
+   ],
+   "best_for": "Python users who trade stocks and options and want broker flexibility.",
+   "why_ranked": "Fifth: broad, active, smaller.",
+   "evidence": [
+    "https://github.com/Lumiwealth/lumibot"
+   ],
+   "checked": "2026-12-07",
+   "repo": "Lumiwealth/lumibot",
+   "stars": 2282,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "Python trading framework with AI agents that actually place the trade. Backtest, paper and live trade on 12 brokers: stocks, options, futures, forex, crypto and prediction markets.",
+   "rank": 5
+  },
+  {
+   "id": "passivbot",
+   "category": "bots",
+   "name": "Passivbot",
+   "url": "https://github.com/enarjord/passivbot",
+   "what": "Open-source bot for perpetual-futures markets on several exchanges, placing and cancelling limit orders on your behalf.",
+   "free": "oss",
+   "free_note": "Open source and free to use (public domain dedication).",
+   "license": "Unlicense",
+   "pros": [
+    "Transparent about being 'used at one's own risk'.",
+    "Very active repository."
+   ],
+   "cons": [
+    "Perpetual futures with leverage can liquidate an account.",
+    "Niche: not a general-purpose framework."
+   ],
+   "best_for": "Experienced futures traders who understand grid and re-entry risk.",
+   "why_ranked": "Sixth: honest about risk, niche, and the highest-risk product in this list.",
+   "evidence": [
+    "https://github.com/enarjord/passivbot"
+   ],
+   "checked": "2026-12-07",
+   "repo": "enarjord/passivbot",
+   "stars": 2199,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "Trading bot running on Bybit, Bitget, OKX, GateIO, Binance, Kucoin, WEEX and Hyperliquid",
+   "rank": 6
+  },
+  {
+   "id": "tradesviz",
+   "category": "journals",
+   "name": "TradesViz",
+   "url": "https://www.tradesviz.com/",
+   "what": "Online trading journal and analytics with broker imports.",
+   "free": "free-tier",
+   "free_note": "A free Basic plan exists (US$0: 3,000 executions per month and one trading account); paid plans start at US$14.99/month billed annually (their pricing page, checked 2026-12-07; a sale price was shown).",
+   "license": "Proprietary service",
+   "pros": [
+    "Free plan with a real import allowance.",
+    "Many analytics views."
+   ],
+   "cons": [
+    "Free plan caps imports at 3,000 executions a month and one account.",
+    "Your data lives on their servers."
+   ],
+   "best_for": "Traders who want to start journaling for free.",
+   "why_ranked": "First: a real free plan with limits stated on the page.",
+   "evidence": [
+    "https://www.tradesviz.com/pricing/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 1
+  },
+  {
+   "id": "tradervue",
+   "category": "journals",
+   "name": "Tradervue",
+   "url": "https://www.tradervue.com/",
+   "what": "Online trading journal with trade import and reports.",
+   "free": "free-tier",
+   "free_note": "The site offers 'Sign up for free' and mentions a free version alongside paid memberships; plan limits are on their pricing-plans page (checked 2026-12-07).",
+   "license": "Proprietary service",
+   "pros": [
+    "Long-established journal with broker imports.",
+    "Free sign-up."
+   ],
+   "cons": [
+    "Free-plan limits apply: read the plans page.",
+    "Your data lives on their servers."
+   ],
+   "best_for": "Traders who want an established hosted journal.",
+   "why_ranked": "Second: free sign-up and long track record; limits live on the plans page.",
+   "evidence": [
+    "https://www.tradervue.com/",
+    "https://www.tradervue.com/site/pricing-plans/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 2
+  },
+  {
+   "id": "tradenote",
+   "category": "journals",
+   "name": "TradeNote",
+   "url": "https://github.com/Eleven-Trading/TradeNote",
+   "what": "Open-source trading journal to store, discover and recollect your trades.",
+   "free": "oss",
+   "free_note": "Open source and free to use; you host it yourself.",
+   "license": "GPL-3.0",
+   "pros": [
+    "You own your data: self-hosted.",
+    "No subscription."
+   ],
+   "cons": [
+    "Last commit 2025-04-14 (checked 2026-12-07): slower-moving than the hosted options.",
+    "You run and secure it yourself."
+   ],
+   "best_for": "Traders who want a self-hosted journal and control of their data.",
+   "why_ranked": "Third: the only self-hosted option here; activity is slower.",
+   "evidence": [
+    "https://github.com/Eleven-Trading/TradeNote"
+   ],
+   "checked": "2026-12-07",
+   "repo": "Eleven-Trading/TradeNote",
+   "stars": 989,
+   "last_commit": "2025-04-14",
+   "archived": false,
+   "github_description": "TradeNote is an open source trading journal that helps traders store, discover and recollect all their trades so they can become and remain consistent and profitable traders",
+   "rank": 3
+  },
+  {
+   "id": "tradersync",
+   "category": "journals",
+   "name": "TraderSync",
+   "url": "https://tradersync.com/",
+   "what": "Trading journal with trade syncing and analytics.",
+   "free": "paid",
+   "free_note": "Paid plans with a 7-day free trial (their pricing page, checked 2026-12-07; a promotional price was shown). No permanent free plan was confirmed.",
+   "license": "Proprietary service",
+   "pros": [
+    "Automatic trade syncing on supported brokers.",
+    "Trial lets you test before paying."
+   ],
+   "cons": [
+    "No permanent free plan confirmed.",
+    "Your data lives on their servers."
+   ],
+   "best_for": "Active traders who want automated syncing and will pay for it.",
+   "why_ranked": "Fourth: capable, paid, with a trial.",
+   "evidence": [
+    "https://tradersync.com/pricing/"
+   ],
+   "checked": "2026-12-07",
+   "rank": 4
+  },
+  {
+   "id": "edgewonk",
+   "category": "journals",
+   "name": "Edgewonk",
+   "url": "https://edgewonk.com/",
+   "what": "Trading journal focused on analysing your own behaviour and statistics.",
+   "free": "paid",
+   "free_note": "Paid only on the pricing page we saw: US$197 per 12 months or US$35 per month (checked 2026-12-07). No free plan was confirmed.",
+   "license": "Proprietary service",
+   "pros": [
+    "Strong focus on behaviour and risk statistics.",
+    "Long-running product."
+   ],
+   "cons": [
+    "No free plan confirmed.",
+    "Highest listed price in this category."
+   ],
+   "best_for": "Traders who want a paid, analysis-heavy journal.",
+   "why_ranked": "Fifth: well regarded for analysis; the only one here with no free path we could confirm.",
+   "evidence": [
+    "https://edgewonk.com/pricing"
+   ],
+   "checked": "2026-12-07",
+   "rank": 5
+  },
+  {
+   "id": "tradingagents",
+   "category": "ai-agents",
+   "name": "TradingAgents",
+   "url": "https://github.com/TauricResearch/TradingAgents",
+   "what": "Agentic finance research project from Tauric Research (paper: 'Towards Agentic Finance Research').",
+   "free": "oss",
+   "free_note": "Open source and free to use; you pay your own LLM provider if you use a hosted model. The project's README says it researches and answers and does not place trades.",
+   "license": "Apache-2.0",
+   "pros": [
+    "Open, active and clear that it researches rather than trades.",
+    "A published paper to read first."
+   ],
+   "cons": [
+    "LLM output is not a validated edge; treat answers as hypotheses to test.",
+    "Model costs and non-determinism."
+   ],
+   "best_for": "Researchers exploring multi-agent LLM workflows for finance.",
+   "why_ranked": "First: open licence, active, honest about its scope.",
+   "evidence": [
+    "https://github.com/TauricResearch/TradingAgents",
+    "https://arxiv.org/abs/2412.20138"
+   ],
+   "checked": "2026-12-07",
+   "repo": "TauricResearch/TradingAgents",
+   "stars": 125655,
+   "last_commit": "2026-12-04",
+   "archived": false,
+   "github_description": "TradingAgents: Towards Agentic Finance Research",
+   "rank": 1
+  },
+  {
+   "id": "qlib",
+   "category": "ai-agents",
+   "name": "Qlib",
+   "url": "https://github.com/microsoft/qlib",
+   "what": "Microsoft's AI-oriented quant investment platform for machine-learning research, from ideas to production.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "MIT",
+   "pros": [
+    "Full ML research pipeline: data, models, backtests.",
+    "Backed by a large company; active."
+   ],
+   "cons": [
+    "Heavy: a lot to learn before the first result.",
+    "Default data and examples centre on particular markets."
+   ],
+   "best_for": "ML-literate researchers.",
+   "why_ranked": "Second: serious and active, aimed at people who already do ML.",
+   "evidence": [
+    "https://github.com/microsoft/qlib"
+   ],
+   "checked": "2026-12-07",
+   "repo": "microsoft/qlib",
+   "stars": 50903,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "Qlib is an AI-oriented Quant investment platform that aims to use AI tech to empower Quant Research, from exploring ideas to implementing productions. Qlib supports diverse ML modeling paradigms, including supervised learning, market dynamics modeling, and RL, and is now equipped with https://github.com/microsoft/RD-Agent to automate R&D process.",
+   "rank": 2
+  },
+  {
+   "id": "finrl",
+   "category": "ai-agents",
+   "name": "FinRL",
+   "url": "https://github.com/AI4Finance-Foundation/FinRL",
+   "what": "Financial reinforcement-learning framework from the AI4Finance Foundation.",
+   "free": "oss",
+   "free_note": "Open source and free to use.",
+   "license": "MIT",
+   "pros": [
+    "Worked examples of reinforcement learning on market data.",
+    "The README states it is for educational and research purposes and is not financial advice."
+   ],
+   "cons": [
+    "Reinforcement-learning trading results are easy to overfit and hard to reproduce.",
+    "Not a trading system."
+   ],
+   "best_for": "Learning how RL is applied to trading.",
+   "why_ranked": "Third: a good teaching resource with an honest disclaimer.",
+   "evidence": [
+    "https://github.com/AI4Finance-Foundation/FinRL"
+   ],
+   "checked": "2026-12-07",
+   "repo": "AI4Finance-Foundation/FinRL",
+   "stars": 17263,
+   "last_commit": "2026-11-27",
+   "archived": false,
+   "github_description": "FinRL®:  Financial Reinforcement Learning. 🔥",
+   "rank": 3
+  },
+  {
+   "id": "fingpt",
+   "category": "ai-agents",
+   "name": "FinGPT",
+   "url": "https://github.com/AI4Finance-Foundation/FinGPT",
+   "what": "Open-source financial large language models from the AI4Finance Foundation.",
+   "free": "oss",
+   "free_note": "Open source and free to use; models are published on Hugging Face.",
+   "license": "MIT",
+   "pros": [
+    "Open models you can inspect and fine-tune.",
+    "Active repository."
+   ],
+   "cons": [
+    "Language models describe text; they do not predict prices.",
+    "Fine-tuning needs a capable GPU."
+   ],
+   "best_for": "Sentiment and text-analysis research.",
+   "why_ranked": "Fourth: useful for text, not a price predictor.",
+   "evidence": [
+    "https://github.com/AI4Finance-Foundation/FinGPT"
+   ],
+   "checked": "2026-12-07",
+   "repo": "AI4Finance-Foundation/FinGPT",
+   "stars": 21774,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "FinGPT: Open-Source Financial Large Language Models!  Revolutionize 🔥    We release the trained model on HuggingFace.",
+   "rank": 4
+  },
+  {
+   "id": "ai-hedge-fund",
+   "category": "ai-agents",
+   "name": "AI Hedge Fund",
+   "url": "https://github.com/virattt/ai-hedge-fund",
+   "what": "A proof-of-concept 'AI hedge fund team' that explores AI-assisted trading decisions.",
+   "free": "oss",
+   "free_note": "Open source and free to use; you pay your own LLM provider.",
+   "license": "MIT",
+   "pros": [
+    "Easy-to-read example of an agent team.",
+    "Its README says plainly it is for educational and research purposes only."
+   ],
+   "cons": [
+    "Not for real trading, by its own disclaimer.",
+    "Very popular does not mean validated."
+   ],
+   "best_for": "Learning how agent teams are wired together.",
+   "why_ranked": "Fifth: a clear demo, openly not for real money.",
+   "evidence": [
+    "https://github.com/virattt/ai-hedge-fund"
+   ],
+   "checked": "2026-12-07",
+   "repo": "virattt/ai-hedge-fund",
+   "stars": 65028,
+   "last_commit": "2026-11-09",
+   "archived": false,
+   "github_description": "An AI Hedge Fund Team",
+   "rank": 5
+  },
+  {
+   "id": "alpaca-mcp",
+   "category": "ai-agents",
+   "name": "Alpaca MCP server",
+   "url": "https://github.com/alpacahq/alpaca-mcp-server",
+   "what": "Alpaca's official MCP server: lets an MCP-capable AI assistant read market data and place orders through Alpaca.",
+   "free": "oss",
+   "free_note": "Open source and free to use; its README points to a free Alpaca paper-trading account for the API keys.",
+   "license": "MIT",
+   "pros": [
+    "Official and uses a free paper account.",
+    "A direct way to try an AI assistant against market data."
+   ],
+   "cons": [
+    "Giving a model order authority is risky: use paper trading, and keep a human in the loop.",
+    "An assistant's reasoning is not a tested strategy."
+   ],
+   "best_for": "Experimenting with AI assistants on paper.",
+   "why_ranked": "Sixth: official and practical, with the obvious risk of automating orders.",
+   "evidence": [
+    "https://github.com/alpacahq/alpaca-mcp-server"
+   ],
+   "checked": "2026-12-07",
+   "repo": "alpacahq/alpaca-mcp-server",
+   "stars": 1163,
+   "last_commit": "2026-11-24",
+   "archived": false,
+   "github_description": "Alpaca’s official MCP Server lets you trade stocks, ETFs, crypto, and options, run data analysis, and build strategies in plain English directly from your favorite LLM tools and IDEs",
+   "rank": 6
+  },
+  {
+   "id": "hermes-agent",
+   "category": "ai-agents",
+   "name": "Hermes Agent",
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "what": "Open-source agent runtime from Nous Research with scheduling, skills and messaging. Not a trading tool by itself.",
+   "free": "oss",
+   "free_note": "Open source and free to use; you pay your own model provider. Disclosure: the ALGO TRADER ZERO research desk runs on Hermes Agent.",
+   "license": "MIT",
+   "pros": [
+    "Scheduling, memory and skills for automating research chores.",
+    "Very active."
+   ],
+   "cons": [
+    "General-purpose: you build the trading logic yourself.",
+    "Disclosure: we use it, so read this ranking with that in mind."
+   ],
+   "best_for": "Automating recurring research tasks.",
+   "why_ranked": "Seventh: listed because we use it, and last because it is a general runtime, not a trading tool.",
+   "evidence": [
+    "https://github.com/NousResearch/hermes-agent"
+   ],
+   "checked": "2026-12-07",
+   "repo": "NousResearch/hermes-agent",
+   "stars": 268833,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "The agent that grows with you",
+   "rank": 7
+  }
+ ]
+}

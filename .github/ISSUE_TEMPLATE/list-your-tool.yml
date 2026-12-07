@@ -1,0 +1,55 @@
+name: List your tool
+description: Suggest an algo-trading tool for the directory (free to list; no paid placement)
+title: "List: <tool name>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Listing is free and so is being ranked: nobody pays for a place. We write the pros and cons ourselves from public information and rank every tool with the same checklist (https://tools.algotraderzero.com/methodology/). Do not post secrets or personal data.
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official link (home page or repository)
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Backtesting, Market data, Brokers and exchange APIs, Trading bots and frameworks, Trade journals, AI agents and research tools]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does (one or two lines)
+    validations:
+      required: true
+  - type: textarea
+    id: free
+    attributes:
+      label: The free way to start, and its limits
+      description: Open-source licence, free plan, or free paper/demo account. Link the page where the limits are stated.
+    validations:
+      required: true
+  - type: textarea
+    id: caveats
+    attributes:
+      label: Anything a user should know before relying on it
+      description: Country limits, rate limits, risks, licence terms.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmations
+      options:
+        - label: I represent this tool or I use it, and the facts above are public.
+          required: true
+        - label: I understand there is no payment for placement and no guarantee of a listing.
+          required: true

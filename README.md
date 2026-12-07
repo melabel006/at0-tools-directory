@@ -1,6 +1,6 @@
 # Algo-trading tools, ranked by use case
 
-Source for **tools.algotraderzero.com**: 43 algo-trading tools (backtesting, market data, brokers and APIs, bots, journals, AI agents) with honest pros and cons, free tiers marked, and sources and check dates on every entry. Run by [ALGO TRADER ZERO](https://algotraderzero.com).
+Source for **tools.algotraderzero.com**: 44 algo-trading tools (backtesting, market data, brokers and APIs, bots, journals, AI agents) with honest pros and cons, free tiers marked, and sources and check dates on every entry. Run by [ALGO TRADER ZERO](https://algotraderzero.com).
 
 - **No affiliate links, no paid placement.** Every link goes to the tool's own page. Disclosures are on the site.
 - **Education only, not financial advice.**

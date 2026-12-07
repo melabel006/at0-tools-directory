@@ -306,7 +306,7 @@
     "https://www.tradingview.com/pricing/"
    ],
    "checked": "2026-12-07",
-   "rank": 9
+   "rank": 10
   },
   {
    "id": "binance-public-data",
@@ -1255,6 +1255,38 @@
    "archived": false,
    "github_description": "The agent that grows with you",
    "rank": 7
+  },
+  {
+   "id": "ai-edge-studio-pinewasm",
+   "category": "backtesting",
+   "name": "AI Edge Studio and PineWASM",
+   "url": "https://ai-edge.io/",
+   "what": "Browser app that backtests a Pine Script v6 strategy on your own data and searches its settings, built on PineWASM, an open-source Rust compiler that runs Pine in WebAssembly.",
+   "free": "free-tier",
+   "free_note": "A free account runs one browser optimization study at a time with no credits and no credit card; Studio can be explored without signing in. Paid plans add cloud studies and parallel runs (ai-edge.io docs, checked 2026-12-07). The PineWASM compiler on npm and GitHub is free open source.",
+   "license": "PineWASM compiler: AGPL-3.0-only (open source). Studio and Optimizer: closed source, hosted.",
+   "pros": [
+    "Very fast settings sweeps in the browser, and a parameter landscape plot that shows plateaus versus lone spikes.",
+    "The compiler is open source and runs locally from npm; no TradingView login is needed."
+   ],
+   "cons": [
+    "Searching many settings on one dataset is an overfitting machine unless you split the data first, freeze one candidate and count every trial. The docs say to split by hand; there is no automated walk-forward or trial-count deflation in what we saw.",
+    "Two weeks old; Pine coverage is partial (134 of 830 language rows are marked partial) and starting a study sends your data and strategy to their servers. The Studio app is closed source."
+   ],
+   "best_for": "Pine Script users who want to map how sensitive a strategy is to its settings, and who will test the chosen settings on data the search never saw.",
+   "why_ranked": "Ranked above TradingView for an open, inspectable engine and a free path; ranked last among engines because it is new, partly closed, and its main feature rewards in-sample fitting.",
+   "evidence": [
+    "https://github.com/artificial-intelligence-edge/PineWASM",
+    "https://ai-edge.io/docs/optimizer/overview",
+    "https://ai-edge.io/docs/optimizer/backtest-vs-optimize"
+   ],
+   "checked": "2026-12-07",
+   "repo": "artificial-intelligence-edge/PineWASM",
+   "stars": 102,
+   "last_commit": "2026-12-07",
+   "archived": false,
+   "github_description": "An independent Rust compiler for Pine Script® v6 source, targeting WebAssembly. Try the compiler in AI Edge Studio.",
+   "rank": 9
   }
  ]
 }

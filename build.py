@@ -174,7 +174,7 @@ def build(data, out, site_url=SITE_URL, base="", noindex=False):
             f'{n_free} with a free way to start. Honest pros and cons, free tiers marked, checked {data["checked"]}.</p>'
             f'<p class="small">{ESC(DISCLOSURE)}</p></section>' + calc_card("home") + '<div class="grid">' + cards + "</div>"
             f'<section class="faq"><h2>Questions</h2>' + "".join(f"<h3>{ESC(q)}</h3><p>{ESC(a)}</p>" for q, a in faq) + "</section>")
-    write("index.html", page("Algo-trading tools ranked by use case: backtesting, data, brokers, bots, journals, AI agents",
+    write("index.html", page("Algo-trading tools ranked by use case, with honest pros and cons",
                              f"{len(data['tools'])} algo-trading tools ranked by use case with honest pros and cons and free tiers marked. No affiliate links.",
                              "/", body, site_url, ld))
     # ---- category pages
@@ -189,7 +189,7 @@ def build(data, out, site_url=SITE_URL, base="", noindex=False):
                 f'<p class="method"><strong>How this list is ranked:</strong> {ESC(c["method"])} <a href="/methodology/">Full method</a>.</p>'
                 + (calc_card("backtesting") if cid == "backtesting" else "")
                 + "".join(tool_card(t, c["name"]) for t in items))
-        write(f"{cid}/index.html", page(f"{c['name']}: {len(items)} algo-trading tools ranked, with pros and cons",
+        write(f"{cid}/index.html", page(f"{c['name']}: {len(items)} algo-trading tools ranked",
                                         f"{c['blurb']} {len(items)} tools ranked with honest pros, cons and free tiers marked.",
                                         f"/{cid}/", body, site_url, ld, [("Home", "/"), (c["name"], f"/{cid}/")]))
         pages.append(f"/{cid}/")

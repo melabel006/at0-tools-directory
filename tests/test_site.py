@@ -118,12 +118,15 @@ def test_offers_are_only_claimed_where_free_access_is_confirmed():
                 assert "aggregateRating" not in it["item"] and "review" not in it["item"], "no invented ratings"
 
 
-def test_no_javascript_no_third_party_requests_no_forms_no_affiliate_links():
+def test_only_own_goatcounter_script_no_third_party_no_forms_no_affiliate_links():
     for p in PAGES + ["/404.html"]:
         pr = parse(p)
-        assert not [s for s in pr.scripts if s.get("type") != "application/ld+json"], p
+        js = [s for s in pr.scripts if s.get("type") != "application/ld+json"]
+        assert len(js) == 1 and js[0].get("src") == "https://stats.algotraderzero.com/count.js", (p, js)
+        assert js[0].get("data-goatcounter") == "https://stats.algotraderzero.com/count", p
+        assert "/tools" in (js[0].get("data-goatcounter-settings") or ""), (p, js[0])
         for tag, src in pr.srcs:
-            assert tag == "link" and src == "/style.css" or (tag == "link" and src.startswith(build.SITE_URL)), (p, tag, src)
+            assert (tag == "link" and src == "/style.css") or (tag == "link" and src.startswith(build.SITE_URL)) or (tag == "script" and src == "https://stats.algotraderzero.com/count.js"), (p, tag, src)
         for h in pr.hrefs:
             assert not re.search(r"(?i)(aff|ref|partner|tag|ref_?id|click)=", h.split("?", 1)[-1] if "?" in h and "utm_" not in h else ""), (p, h)
             assert "affiliate" not in h.lower(), h
@@ -147,7 +150,7 @@ def test_internal_links_and_anchors_resolve():
 def test_disclosure_and_not_advice_on_every_page():
     for p in PAGES + ["/404.html"]:
         t = open(os.path.join(OUT, p.strip("/"), "index.html") if p not in ("/404.html",) else os.path.join(OUT, "404.html"), encoding="utf-8").read() if p != "/" else open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
-        assert "No affiliate links" in t and "not financial advice" in t.lower(), p
+        assert "No affiliate links" in t and "not financial advice" in t.lower() and "GoatCounter on our own server" in t, p
 
 
 def test_sitemap_robots_llms_headers_and_canonicals():
@@ -157,7 +160,8 @@ def test_sitemap_robots_llms_headers_and_canonicals():
     assert "Sitemap: https://tools.algotraderzero.com/sitemap.xml" in open(os.path.join(OUT, "robots.txt")).read()
     llms = open(os.path.join(OUT, "llms.txt"), encoding="utf-8").read()
     assert all(t["name"] in llms for t in DATA["tools"])
-    assert "script-src" not in open(os.path.join(OUT, "_headers")).read() and "default-src 'self'" in open(os.path.join(OUT, "_headers")).read()
+    hdr = open(os.path.join(OUT, "_headers")).read()
+    assert "script-src https://stats.algotraderzero.com" in hdr and "connect-src https://stats.algotraderzero.com" in hdr and "default-src 'self'" in hdr, hdr
     for p in PAGES:
         t = open(os.path.join(OUT, p.strip("/"), "index.html") if p != "/" else os.path.join(OUT, "index.html"), encoding="utf-8").read()
         assert f'<link rel="canonical" href="{build.SITE_URL}{p}">' in t and "<title>" in t and 'name="description"' in t

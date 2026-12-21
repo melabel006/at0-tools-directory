@@ -4,7 +4,7 @@
   python build.py [--out dist] [--site-url https://tools.algotraderzero.com]
 
 Writes dist/: index.html, one page per category, /free-tools/, /methodology/, /list-your-tool/, 404.html, style.css, robots.txt,
-sitemap.xml, llms.txt, _headers. No JavaScript, no third-party requests, no cookies, no analytics, no affiliate links.
+sitemap.xml, llms.txt, _headers. No cookies, no affiliate links, and exactly one script: cookie-free GoatCounter page counts from our own stats.algotraderzero.com (self-hosted, added 2026-12-20 so the directory stops being a black box).
 """
 import argparse
 import datetime
@@ -28,6 +28,17 @@ FREE_SET = ("oss", "free-tier", "free-account")
 ESC = html.escape
 APP_CAT = {"backtesting": "FinanceApplication", "data": "FinanceApplication", "brokers-apis": "FinanceApplication",
            "bots": "FinanceApplication", "journals": "FinanceApplication", "ai-agents": "DeveloperApplication"}
+
+STATS = "https://stats.algotraderzero.com"
+ANALYTICS_NOTE = "Page counts come from GoatCounter on our own server: no cookies, no third-party trackers, nothing that identifies you."
+
+def goat_tag(path):
+    # /tools prefix keeps this site apart from algotraderzero.com in the one GoatCounter database.
+    import json as _j
+    settings = ESC(_j.dumps({"path": "/tools" + path}), quote=True)
+    return (f'<script data-goatcounter="{STATS}/count" data-goatcounter-settings="{settings}" '
+            f'async src="{STATS}/count.js"></script>')
+
 
 DISCLOSURE = ("No affiliate links: every link on this site goes straight to the tool's own page, and no tool paid to be listed. "
               "If that ever changes, the listing will say so and the ranking will not change. Two disclosures: we run our "
@@ -64,13 +75,14 @@ def page(title, desc, path, body, site_url, ld=(), crumbs=()):
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
 {"".join(jsonld(x) for x in ldx)}
+{goat_tag(path)}
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/">Algo-trading tools, ranked by use case</a>
 <nav aria-label="Categories">{nav}</nav></div></header>
 <main class="wrap">
 {body}
 </main>
-<footer><div class="wrap"><p>{ESC(DISCLOSURE)}</p><p>{ESC(NOT_ADVICE)}</p>
+<footer><div class="wrap"><p>{ESC(DISCLOSURE)}</p><p>{ESC(ANALYTICS_NOTE)}</p><p>{ESC(NOT_ADVICE)}</p>
 <p>Built by <a href="{MAIN_SITE}/?utm_source=tools&amp;utm_medium=directory&amp;utm_campaign=home">ALGO TRADER ZERO</a> ·
 <a href="/methodology/">How we rank</a> · <a href="/list-your-tool/">List your tool</a> · <a href="{REPO_URL}">Data on GitHub</a></p></div></footer>
 </body></html>
@@ -251,7 +263,7 @@ def build(data, out, site_url=SITE_URL, base="", noindex=False):
         lines.append("")
     write("llms.txt", "\n".join(lines))
     write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  "
-          "Content-Security-Policy: default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n"
+          "Content-Security-Policy: default-src 'self'; style-src 'self'; script-src https://stats.algotraderzero.com; connect-src https://stats.algotraderzero.com; img-src 'self' data: https://stats.algotraderzero.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n"
           "\n/style.css\n  Cache-Control: public, max-age=3600\n")
     return pages
 

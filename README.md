@@ -4,7 +4,7 @@ Source for **tools.algotraderzero.com**: 44 algo-trading tools (backtesting, mar
 
 - **No affiliate links, no paid placement.** Every link goes to the tool's own page. Disclosures are on the site.
 - **Education only, not financial advice.**
-- Static site, no JavaScript, no cookies, no analytics, no third-party requests.
+- Static site, no cookies and no third-party requests. One script: cookie-free GoatCounter page counts from our own stats.algotraderzero.com, added 2026-12-20 with a `/tools` path prefix so it doesn't mix with the main site.
 
 ## How it is built
 
@@ -12,7 +12,7 @@ Source for **tools.algotraderzero.com**: 44 algo-trading tools (backtesting, mar
 
 ```
 python build.py            # -> dist/
-python tests/test_site.py  # 12 checks: data rules, JSON-LD, links, no trackers, disclosure
+python tests/test_site.py  # data rules, JSON-LD, links, only-our-GoatCounter, disclosure
 ```
 
 ## Fact rules

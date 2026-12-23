@@ -2,3 +2,7 @@ dist/
 __pycache__/
 *.pyc
 .pytest_cache/
+# Cloudflare wrangler local cache (holds account_id; never commit)
+.wrangler/
+# local hand backups
+*.bak-*
